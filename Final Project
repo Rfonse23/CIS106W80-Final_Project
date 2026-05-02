@@ -1,0 +1,82 @@
+dogs = []
+
+
+def Main():
+    menu()
+
+
+def menu():
+    choice = 0
+
+    while choice != 4:
+        print("\nDog Rescue")
+        print("----------")
+        print("1. Add a Dog")
+        print("2. View Dogs")
+        print("3. Find Dog")
+        print("4. Quit")
+
+        try:
+            choice = int(input("\nSelect a choice: "))
+        except:
+            print("\nInvalid input")
+            continue
+
+        if choice == 1:
+            addDog()
+        elif choice == 2:
+            viewDogs()
+        elif choice == 3:
+            findDog()
+        elif choice == 4:
+            print("\nGoodbye")
+        else:
+            print("\nInvalid choice")
+
+
+def addDog():
+    name = input("\nDog Name: ")
+    breed = input("Dog Breed: ")
+
+    try:
+        age = int(input("Age: "))
+        weight = int(input("Weight: "))
+    except:
+        print("\nInvalid number entered. Dog not added.")
+        return
+
+    dogs.append([name, breed, age, weight])
+    print("\nDog added successfully.")
+
+
+def viewDogs():
+    if len(dogs) == 0:
+        print("\nNo dogs available.")
+        return
+
+    print("\nRescue Dogs")
+    print("------------------------------------------------------------")
+    print(f"{'Dog':<15}{'Breed':<30}{'Age':<8}{'Weight'}")
+    print("------------------------------------------------------------")
+
+    for dog in dogs:
+        print(f"{dog[0]:<15}{dog[1]:<30}{dog[2]:<8}{dog[3]}")
+
+
+def findDog():
+    search_name = input("\nEnter dog name to search: ")
+    found = False
+
+    for dog in dogs:
+        if dog[0].lower() == search_name.lower():
+            print("\nFound", dog[0])
+            print("Breed:", dog[1])
+            print("Age:", dog[2])
+            print("Weight:", dog[3])
+            found = True
+
+    if not found:
+        print("\nSorry, unable to find", search_name)
+
+
+Main()
